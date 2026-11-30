@@ -27,7 +27,7 @@ class ForceMapApp:
 
     DISPLAY_MAX = 65536
 
-    UPDATE_MS = 10
+    UPDATE_MS = 1
 
     def __init__(self, root):
 
@@ -165,7 +165,7 @@ class ForceMapApp:
             cmap="inferno",
             vmin=0,
             vmax=self.DISPLAY_MAX,
-            interpolation="nearest",
+            interpolation="bilinear",
             origin="upper"
         )
 
@@ -633,7 +633,6 @@ class ForceMapApp:
                 self.reading_texts[sensor].set_text(
                     f"S{sensor + 1}\n"
                     f"{scaled}\n"
-                    f"{raw}"
                 )
 
             self.canvas.draw_idle()
