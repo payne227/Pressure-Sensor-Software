@@ -17,7 +17,7 @@ UPDATE_INTERVAL = 0.05  # 20Hz
 spi = SPI(
     0,
     baudrate=1_000_000,
-    polarity=1,
+    polarity=0,
     phase=1,
     bits=8,
     firstbit=SPI.MSB,
@@ -172,7 +172,7 @@ def init_ads1256(i):
 
         write_reg(i, 0x00, 0x01)  # STATUS
         write_reg(i, 0x01, 0x00)  # MUX
-        write_reg(i, 0x02, 0x03)  # GAIN = 1
+        write_reg(i, 0x02, 0x01)  # GAIN = 1
         write_reg(i, 0x03, 0xF0)  # 1000 SPS
 
         write_cmd(i, CMD_SYNC)
@@ -230,8 +230,8 @@ def read_all_channels(i):
 
 print("Initializing WiFi...")
 
-SSID = "YourWiFiNetwork"
-PASSWORD = "YourPassword"
+SSID = "FloridaPoly_Open"
+PASSWORD = ""
 
 wlan = network.WLAN(network.STA_IF)
 wlan.active(True)
@@ -347,3 +347,4 @@ while True:
             pass
 
     time.sleep(UPDATE_INTERVAL)
+
